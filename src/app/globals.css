@@ -1,0 +1,262 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	text-decoration: none;
+	/*list-style: none;*/
+	font-family: inherit;
+	font-weight: inherit;
+	color: inherit;
+}
+
+:root {
+	--text: #000;
+	--bg: linear-gradient(0deg, rgba(0, 0, 0, 0.02) 0%, rgba(0, 0, 0, 0.02) 100%), radial-gradient(50% 50% at 50% 50%, #ECF2FF 0%, #F8FAFF 65.2%);
+}
+
+html {
+	scroll-behavior: smooth;
+	font-size: 100%;
+	height: 100%;
+}
+
+body {
+	font-family: "Rubik", sans-serif;
+	font-style: normal;
+	font-size: 1rem;
+	font-weight: 400;
+	line-height: 137%;
+	height: 100%;
+	background: var(--bg);
+	color: var(--text);
+}
+
+@layer components {
+	.btn {
+		@apply transition duration-300 font-semibold text-white flex items-center justify-center px-[33px] h-10 rounded-[6px]
+			max-sm:px-5 max-sm:text-xs;
+	}
+}
+
+@layer utilities {
+	.line-clamp-2 {
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		overflow: hidden;
+	}
+	.line-clamp-7 {
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 7;
+		overflow: hidden;
+	}
+}
+
+.container {
+	max-width: 1337px;
+	margin: 0 auto;
+	padding: 0 8px;
+}
+
+h2 {
+	color: #273B73;
+	font-size: 38px;
+	font-style: normal;
+	font-weight: 1000;
+	line-height: normal;
+	text-transform: uppercase;
+}
+
+@media screen and (max-width: 1024px) {
+	h2 {
+		font-size: 34px;
+	}
+}
+
+@media screen and (max-width: 640px) {
+	h2 {
+		font-size: 24px;
+	}
+}
+
+.btn {
+	border-radius: 50px;
+	box-shadow: 0 3px 2px 0 #FBA127 inset, 0 -6px 4px 0 #FAB628 inset;
+	background: linear-gradient(180deg, #fbc85f 0%, #fcb85a 100%), #FA9025;
+	color: #FFF;
+	text-align: center;
+	text-shadow: 0 1px 0 rgba(0, 0, 0, 0.10);
+	font-size: 15px;
+	font-style: normal;
+	font-weight: 700;
+	line-height: 100%;
+	text-transform: uppercase;
+	padding: 14px 28px;
+	transition: .3s ease;
+}
+
+.btn:hover {
+	box-shadow:  0 3px 2px 0 #FBA127 inset, 0 -46px 4px 0 #FAB628 inset;
+}
+
+.btn-transparent {
+	border-radius: 100px;
+	border: 1px solid rgba(250, 144, 37, 0.20);
+	background: rgba(250, 144, 37, 0.14);
+	display: flex;
+	width: 127px;
+	padding: 12px 26px;
+	justify-content: center;
+	align-items: center;
+	gap: 10px;
+	align-self: stretch;
+	color: #FBBF5C;
+	text-align: center;
+	font-size: 15px;
+	font-style: normal;
+	font-weight: 600;
+	line-height: 100%;
+	transition: .3s ease;
+	text-transform: uppercase;
+}
+
+.btn-transparent:hover {
+	background: rgba(250, 144, 37, 0.34);
+}
+
+.rtl {
+	text-align: right !important;
+	direction: rtl;
+}
+
+.ltr {
+	direction: ltr;
+}
+
+.scrollbar::-webkit-scrollbar {
+	width: 5px;
+	height: 10px;
+}
+.scrollbar::-webkit-scrollbar-track {
+	background: transparent;
+}
+.scrollbar::-webkit-scrollbar-thumb {
+	background: #000;
+	border-radius: 10px;
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
+	width: 0;
+	height: 0;
+}
+.scrollbar-hidden::-webkit-scrollbar-track {
+	background: transparent;
+}
+.scrollbar-hidden::-webkit-scrollbar-thumb {
+	background: transparent;
+}
+
+.scrollbar-h::-webkit-scrollbar {
+	width: 3px;
+	height: 0;
+}
+.scrollbar-h::-webkit-scrollbar-track {
+	background: transparent;
+}
+.scrollbar-h::-webkit-scrollbar-thumb {
+	background: rgba(0, 0, 0, 0.20);
+	border-radius: 4px;
+}
+
+/* ---- Coin base ---- */
+.coin {
+	/* ці 2 властивості зручно залишити тут, бо вони кастомні */
+	top: var(--coin-from-x, 24px);
+	left: var(--coin-from-y, 24px);
+
+	/* а це можна було б @apply-нути, але простіше залишити тут */
+	position: absolute;
+	z-index: 100;
+	opacity: 0;
+}
+
+/* Псевдо-елемент для значка $ */
+.coin::after {
+	content: '$';
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 16px;
+	height: 16px;
+	font-size: 10px;
+	color: rgb(237 196 107);
+	background: rgb(227 162 23);
+	border: 2px solid rgb(237 196 107);
+	border-radius: 9999px;
+	opacity: 0;
+}
+
+/* Анімаційні параметри */
+.coin--animated,
+.coin--animated::after {
+	animation-delay: var(--coin-delay, 0s);
+	animation-duration: var(--coin-duration, 1.8s);
+	animation-fill-mode: both;
+	animation-iteration-count: infinite;
+}
+
+.coin--animated {
+	animation-name: coin-x-axis;
+	animation-timing-function: ease-in;
+}
+.coin--animated::after {
+	animation-name: coin-y-axis-and-flip;
+	animation-timing-function: ease-out;
+}
+
+/* ---- Keyframes ---- */
+@keyframes coin-x-axis {
+	30%,
+	70% {
+		opacity: 1;
+	}
+	to {
+		left: calc(var(--coin-to-x) * 1.5);
+	}
+}
+
+@keyframes coin-y-axis-and-flip {
+	30%,
+	70% {
+		opacity: 1;
+	}
+	to {
+		transform: translateY(calc(var(--coin-to-y) * 1.5)) rotate3d(1, 1, 1, 1080deg);
+	}
+}
+
+/* ---- Strapi post ---- */
+
+.strapi-post img {
+	border: 4px solid #fff;
+	border-radius: 16px;
+	object-fit: cover;
+	margin: 32px 0;
+}
+
+.strapi-post h1, .strapi-post h2 {
+    color: #273B73 !important;
+}
+
+.strapi-post h2 {
+	margin: 24px 0;
+    font-size: 28px !important;
+
+}

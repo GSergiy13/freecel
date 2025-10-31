@@ -1,0 +1,20 @@
+# Ensure Apache knows how to handle .br files
+AddEncoding br .br
+
+# Serve compressed JavaScript files with Brotli encoding
+<FilesMatch "\.js\.br$">
+    Header set Content-Encoding br
+    Header set Content-Type "application/javascript"
+</FilesMatch>
+
+# Correct MIME type for WebAssembly files with Brotli encoding
+<FilesMatch "\.wasm\.br$">
+    Header set Content-Encoding br
+    Header set Content-Type "application/wasm"
+</FilesMatch>
+
+# Ensure Apache looks for pre-compressed .br versions of .js and .wasm files
+RewriteEngine On
+RewriteCond %{HTTP:Accept-Encoding} br
+RewriteCond %{REQUEST_FILENAME}.br -f
+RewriteRule ^(.*\.(js|wasm))$ $1.br [QSA,L]

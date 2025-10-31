@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /game/
+Disallow: /privacy-policy-app/
+Allow: /
+Sitemap: https://freecell.game/api/sitemap.xml
